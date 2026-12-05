@@ -1,0 +1,5 @@
+== backend (producción, después de npm audit fix)
+found 0 vulnerabilities
+== frontend (producción, después de npm audit fix)
+found 0 vulnerabilities
+babel-plugin-istanbul(moderate), glob(moderate), karma-webpack(moderate), minimatch(moderate), test-exclude(moderate)

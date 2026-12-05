@@ -1,0 +1,40 @@
+
+> automarket-selenium@1.0.0 test
+> node --test --test-concurrency=1 --test-reporter=spec automarket.e2e.test.js
+
+▶ Automarket - pruebas E2E con Selenium WebDriver
+  ✔ SEL-01 (CP-03) Login ADMIN válido redirige al panel de administración (2734.5735ms)
+  ✔ SEL-02 (CP-04) Login con contraseña incorrecta muestra mensaje genérico y no crea sesión (944.3735ms)
+  ✔ SEL-03 (CP-07) El filtro del catálogo por texto muestra solo vehículos Toyota (853.9243ms)
+  ✔ SEL-04 (CP-09 / LEG-02) Agregar un vehículo al carrito muestra el total en CLP (558.7259ms)
+  ✖ SEL-05 (CP-10) El carrito no permite superar el stock disponible (Ferrari Roma, stock 1) (675.7006ms)
+  ✔ SEL-06 (CP-13 / LEG-01) La cotización exige consentimiento y queda registrada en el backend (1698.6741ms)
+  ✔ SEL-07 (CP-01 / LEG-01) Registro de usuario con consentimiento expreso (1386.007ms)
+  ✔ SEL-08 (LEG-03) El titular consulta sus datos en "Mi cuenta" (1095.0296ms)
+  ✔ SEL-09 (CP-12) El panel rechaza un vehículo con precio negativo (validación en servidor) (3383.6269ms)
+  ✔ SEL-10 (SEG-05) Tras 5 intentos fallidos la cuenta queda bloqueada temporalmente (5217.3775ms)
+✖ Automarket - pruebas E2E con Selenium WebDriver (20896.7657ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21614.0247
+
+✖ failing tests:
+
+test at automarket.e2e.test.js:101:5
+✖ SEL-05 (CP-10) El carrito no permite superar el stock disponible (Ferrari Roma, stock 1) (675.7006ms)
+  AssertionError [ERR_ASSERTION]: cantidad en el carrito: 3 (stock disponible: 1)
+      at TestContext.<anonymous> (file:///C:/Users/migue/Downloads/tienda_autos/pruebas/selenium/automarket.e2e.test.js:111:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }

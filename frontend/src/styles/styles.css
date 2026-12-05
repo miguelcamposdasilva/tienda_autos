@@ -350,11 +350,15 @@ section[aria-labelledby="catalogo-titulo"] img {
   right: 15px;
   background: none;
   border: none;
-  color: #888;
+  color: #bbb;
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
   font-size: 1.2rem;
+  /* Área táctil mínima de 24x24 px (WCAG 2.2, criterio 2.5.8) */
+  min-width: 32px;
+  min-height: 32px;
 }
 
 .btn-eye:hover {
@@ -392,12 +396,13 @@ section[aria-labelledby="catalogo-titulo"] img {
 
 .link-text {
   margin-top: 25px;
-  color: #888;
+  color: #aaa;
   font-size: 0.9rem;
 }
 
 .link-text a {
-  color: #e63946;
+  /* Contraste mínimo 4.5:1 sobre el fondo de la tarjeta (WCAG 1.4.3) */
+  color: #ff8a93;
   font-weight: bold;
   text-decoration: none;
 }
@@ -632,4 +637,56 @@ footer a {
 .btn-add-cart:hover {
   background-color: #e63946; /* Se pone rojo al pasar el mouse */
   color: white;
+}
+
+/* Mensajes de éxito y consentimiento informado (Ley 19.628 / 21.719) */
+.success-msg {
+  background-color: rgba(46, 204, 113, 0.1);
+  color: #2ecc71;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #2ecc71;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.finalidad-text {
+  color: #bbb;
+  font-size: 0.85rem;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.consent-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #ddd;
+  font-size: 0.9rem;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.consent-check input {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+}
+
+.consent-check a,
+.privacidad a {
+  color: #ff8a93;
+  /* El enlace no depende solo del color para distinguirse (WCAG 1.4.1) */
+  text-decoration: underline;
+}
+
+.privacidad h3 {
+  margin: 18px 0 6px;
+  color: #ddd;
+}
+
+.privacidad p,
+.privacidad li {
+  color: #bbb;
+  line-height: 1.6;
 }

@@ -131,3 +131,25 @@ Escalamiento de privilegios desde el navegador (SEG-03): iniciar sesión como us
 📸 **Capturas** de la terminal con la salida del script, y del navegador en la prueba de `localStorage`.
 
 > Credencial de laboratorio: `admin@automarket.com` / `admin123` (se almacena con hash bcrypt). Si se usa la BD antigua de Laragon, volver a importar `backend/database.sql`, porque el admin con contraseña en texto plano ya no puede iniciar sesión.
+
+---
+
+## Ciclo 3 (EFT) — nuevas pruebas
+
+Evidencias en `pruebas/evidencias/ciclo3/`. Si la BD se creó antes del ciclo 3, aplicar primero la migración (no borra datos):
+
+```powershell
+docker compose up -d --build
+Get-Content backend/migracion-ciclo3.sql | docker compose exec -T db mysql -uroot -pautomarket_root
+```
+
+| Prueba | Comando |
+|---|---|
+| Seguridad API (re-test) | `bash pruebas/scripts/pruebas-api-ciclo3.sh` |
+| E2E Selenium | `cd pruebas/selenium; npm install; npm test` (`$env:HEADLESS='0'` para ver el navegador) |
+| ZAP pasivo (sitio) | `docker run --rm -v "${PWD}/pruebas/evidencias/ciclo3/zap:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:8080 -r zap-baseline-web.html` |
+| ZAP activo (API) | copiar `pruebas/zap/openapi.yaml` a la carpeta montada y usar `zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -r zap-api-activo.html` |
+| JMeter estrés | `docker run --rm -v "${PWD}/pruebas:/work" justb4/jmeter:5.5 -n -t /work/jmeter/automarket-carga.jmx -Jhost=host.docker.internal -Jusuarios=300 -Jusuarios_login=60 -Jrampa=30 -l /work/r.jtl -e -o /work/dashboard` |
+| Dependencias | `cd backend; npm audit --omit=dev` (ídem en frontend) |
+| Capturas de reportes | `cd pruebas/selenium; $env:SONAR_PASS='<clave>'; node capturas-evidencias.js` |
+| GTmetrix | túnel temporal: `docker run --rm --network tienda_autos_default cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://frontend:80` y analizar la URL https://*.trycloudflare.com en gtmetrix.com |

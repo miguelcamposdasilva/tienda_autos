@@ -1,0 +1,73 @@
+
+> tienda_auto@0.0.0 test
+> karma start karma.conf.cjs --single-run
+
+webpack was not included as a framework in karma configuration, setting this automatically...
+Webpack bundling...
+asset [1m[32mcommons.js[39m[22m 3.15 MiB [1m[32m[emitted][39m[22m (name: commons) (id hint: commons)
+asset [1m[32mruntime.js[39m[22m 7.89 KiB [1m[32m[emitted][39m[22m (name: runtime)
+asset [1m[32mcart-persistence.spec.727485856.js[39m[22m 1.05 KiB [1m[32m[emitted][39m[22m (name: cart-persistence.spec.727485856)
+asset [1m[32mcart.behavior.spec.2039071037.js[39m[22m 1.04 KiB [1m[32m[emitted][39m[22m (name: cart.behavior.spec.2039071037)
+asset [1m[32mproduct-card.spec.2602575632.js[39m[22m 1.04 KiB [1m[32m[emitted][39m[22m (name: product-card.spec.2602575632)
+asset [1m[32mcart-context.spec.293991985.js[39m[22m 1.04 KiB [1m[32m[emitted][39m[22m (name: cart-context.spec.293991985)
+asset [1m[32mfiltros.spec.1426047780.js[39m[22m 1.03 KiB [1m[32m[emitted][39m[22m (name: filtros.spec.1426047780)
+asset [1m[32mauth.spec.741237188.js[39m[22m 1.02 KiB [1m[32m[emitted][39m[22m (name: auth.spec.741237188)
+webpack 5.113.0 compiled [1m[32msuccessfully[39m[22m in 3614 ms
+[32m04 12 2026 12:24:00.577:INFO [karma-server]: [39mKarma v6.4.4 server started at http://localhost:9876/
+[32m04 12 2026 12:24:00.580:INFO [launcher]: [39mLaunching browsers ChromeHeadless with concurrency unlimited
+[32m04 12 2026 12:24:00.598:INFO [launcher]: [39mStarting browser ChromeHeadless
+[32m04 12 2026 12:24:01.887:INFO [Chrome Headless 158.0.0.0 (Windows 10)]: [39mConnected on socket km8IjvIWN9FHEIQNAAAA with id 14811482
+
+  ProductCard module
+    [32m√ [39mexports a React component function
+
+  Filtros del catálogo (filtrarProductos)
+    [32m√ [39mno modifica la lista original
+    [32m√ [39mcombina nombre y rango de precios
+    [32m√ [39mfiltra por precio máximo
+    [32m√ [39mfiltra por precio mínimo
+    [32m√ [39mdevuelve lista vacía si no hay coincidencias
+    [32m√ [39mignora precios negativos, cero o no numéricos
+    [32m√ [39msin filtros devuelve todos los productos
+    [32m√ [39mfiltra por nombre sin distinguir mayúsculas
+    [32m√ [39mincluye los valores límite del rango (>= y <=)
+
+  Cart integration behavior
+    [32m√ [39madd / inc / dec / remove update items and subtotal
+
+  Carrito: reglas de negocio y persistencia
+    [32m√ [39mProductCard muestra el nombre y el precio formateado en CLP
+    [32m√ [39mvaciar el carrito deja el subtotal en 0
+    [32m√ [39mrestaura el carrito guardado al recargar la página
+    [32m√ [39mpersiste el carrito en localStorage
+    [32m√ [39m[HALLAZGO] permite agregar más unidades que el stock disponible (Ferrari Roma, stock 1)
+    [32m√ [39mcalcula el subtotal con productos distintos
+    [32m√ [39mdecrementar con cantidad 1 elimina el producto del carrito
+    [32m√ [39magregar el mismo auto dos veces incrementa la cantidad en lugar de duplicarlo
+
+  CartContext module
+    [32m√ [39mexports CartProvider and useCart
+
+  ProtectedRoute (control de acceso al panel /admin)
+    [32m√ [39mpermite el acceso a un usuario ADMIN
+    [32m√ [39m[HALLAZGO] un rol ADMIN falsificado en localStorage concede acceso al panel
+    [32m√ [39mredirige a /login si no hay sesión
+    [32m√ [39mredirige al inicio si el usuario no es ADMIN
+
+  AuthContext
+    [32m√ [39mlogin de USER no otorga privilegios de administrador
+    [32m√ [39mlogout elimina la sesión del almacenamiento local
+    [32m√ [39minicia sin usuario autenticado
+    [32m√ [39mlogin de ADMIN activa isAdmin y persiste la sesión
+
+Chrome Headless 158.0.0.0 (Windows 10): Executed 28 of 28[32m SUCCESS[39m (0.252 secs / 0.203 secs)
+[32mTOTAL: 28 SUCCESS[39m
+
+TOTAL: 28 SUCCESS
+
+=============================== Coverage summary ===============================
+Statements   : 95.34% ( 82/86 )
+Branches     : 90.62% ( 29/32 )
+Functions    : 91.42% ( 32/35 )
+Lines        : 100% ( 61/61 )
+================================================================================

@@ -19,6 +19,7 @@ const AdminPanel = () => {
   };
 
   const [autos, setAutos] = useState([]);
+  const [cotizaciones, setCotizaciones] = useState([]);
   const [modoEdicion, setModoEdicion] = useState(false);
   const [idEditar, setIdEditar] = useState(null);
 
@@ -33,7 +34,19 @@ const AdminPanel = () => {
 
   useEffect(() => {
     fetchAutos();
+    fetchCotizaciones();
   }, []);
+
+  // Solicitudes de cotización registradas por los visitantes (REQ-FUNC-10)
+  const fetchCotizaciones = async () => {
+    try {
+      const res = await fetch('/api/cotizaciones', { headers: authHeaders });
+      if (sesionRechazada(res)) return;
+      if (res.ok) setCotizaciones(await res.json());
+    } catch (error) {
+      console.error("Error cargando cotizaciones:", error);
+    }
+  };
 
   const fetchAutos = async () => {
     try {
@@ -66,6 +79,10 @@ const AdminPanel = () => {
         alert(modoEdicion ? 'Auto actualizado correctamente' : 'Auto creado correctamente');
         fetchAutos();
         handleLimpiar();
+      } else {
+        // El servidor informa qué reglas de negocio no se cumplen (precio, stock, año)
+        const data = await res.json();
+        alert([data.message, ...(data.errores || [])].join('\n'));
       }
     } catch (error) {
       alert("Error al guardar en el servidor");
@@ -219,6 +236,43 @@ const AdminPanel = () => {
                     </td>
                 </tr>
                 ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* --- COTIZACIONES RECIBIDAS --- */}
+      <div style={{ textAlign: 'center', marginTop: 40 }}>
+        <h2 className="admin-header">Cotizaciones recibidas</h2>
+      </div>
+      <div className="table-container">
+        <table className="admin-table">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Contacto</th>
+              <th>Vehículo</th>
+              <th>Sucursal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cotizaciones.length === 0 ? (
+              <tr>
+                <td colSpan="6" style={{ textAlign: 'center', padding: 30 }}>No hay cotizaciones registradas.</td>
+              </tr>
+            ) : (
+              cotizaciones.map(c => (
+                <tr key={c.id}>
+                  <td>#{c.id}</td>
+                  <td>{new Date(c.creado_en).toLocaleString('es-CL')}</td>
+                  <td>{c.nombre}</td>
+                  <td>{c.email}<br /><span style={{ color: '#aaa' }}>{c.celular}</span></td>
+                  <td>{c.auto_deseado}</td>
+                  <td>{c.sucursal}</td>
+                </tr>
+              ))
             )}
           </tbody>
         </table>

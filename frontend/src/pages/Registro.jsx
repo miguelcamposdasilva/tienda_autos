@@ -9,14 +9,15 @@ export default function Registro() {
   const navigate = useNavigate();
   
   const [formData, setFormData] = useState({
-    nombre: "", email: "", password: "", confirmar: "",
+    nombre: "", email: "", password: "", confirmar: "", consentimiento: false,
   });
 
   const [mostrarPass, setMostrarPass] = useState(false);
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, type, checked, value } = e.target;
+    setFormData({ ...formData, [name]: type === "checkbox" ? checked : value });
   };
 
   const handleSubmit = async (e) => {
@@ -33,7 +34,8 @@ export default function Registro() {
         body: JSON.stringify({
           nombre: formData.nombre,
           email: formData.email,
-          password: formData.password
+          password: formData.password,
+          consentimiento: formData.consentimiento
         }),
       });
 
@@ -55,15 +57,16 @@ export default function Registro() {
       <div className="auth-card">
         <h2>Crear Cuenta</h2>
 
-        {error && <div className="error-msg">{error}</div>}
+        {error && <div className="error-msg" role="alert">{error}</div>}
 
         <form onSubmit={handleSubmit}>
           {/* Nombre */}
           <div className="input-group">
-            <label>Nombre Completo</label>
+            <label htmlFor="nombre">Nombre Completo</label>
             <div className="input-wrapper">
               <FaUser className="input-icon" />
               <input
+                id="nombre"
                 name="nombre"
                 type="text"
                 className="form-input"
@@ -77,10 +80,11 @@ export default function Registro() {
 
           {/* Email */}
           <div className="input-group">
-            <label>Correo Electrónico</label>
+            <label htmlFor="email">Correo Electrónico</label>
             <div className="input-wrapper">
               <FaEnvelope className="input-icon" />
               <input
+                id="email"
                 name="email"
                 type="email"
                 className="form-input"
@@ -94,10 +98,11 @@ export default function Registro() {
 
           {/* Password */}
           <div className="input-group">
-            <label>Contraseña</label>
+            <label htmlFor="password">Contraseña</label>
             <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
+                id="password"
                 name="password"
                 type={mostrarPass ? "text" : "password"}
                 className="form-input"
@@ -109,6 +114,7 @@ export default function Registro() {
               <button
                 type="button"
                 className="btn-eye"
+                aria-label={mostrarPass ? "Ocultar contraseña" : "Mostrar contraseña"}
                 onClick={() => setMostrarPass(!mostrarPass)}
               >
                 {mostrarPass ? <BsEyeSlash /> : <BsEye />}
@@ -118,10 +124,11 @@ export default function Registro() {
 
           {/* Confirmar */}
           <div className="input-group">
-            <label>Confirmar Contraseña</label>
+            <label htmlFor="confirmar">Confirmar Contraseña</label>
             <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
+                id="confirmar"
                 name="confirmar"
                 type="password"
                 className="form-input"
@@ -132,6 +139,22 @@ export default function Registro() {
               />
             </div>
           </div>
+
+          {/* Consentimiento informado (Ley 19.628 art. 4 / Ley 21.719) */}
+          <p className="finalidad-text">
+            Tus datos se usan solo para gestionar tu cuenta y tus cotizaciones. Puedes consultarlos, corregirlos o eliminarlos desde "Mi cuenta".
+          </p>
+          <label className="consent-check" htmlFor="consentimiento">
+            <input
+              id="consentimiento"
+              name="consentimiento"
+              type="checkbox"
+              checked={formData.consentimiento}
+              onChange={handleChange}
+              required
+            />
+            <span>Acepto la <Link to="/privacidad">política de privacidad</Link>.</span>
+          </label>
 
           <button type="submit" className="btn-submit">
             Registrarme

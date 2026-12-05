@@ -40,6 +40,8 @@ export default function Navbar() {
               </NavLink>
             )}
             
+            <NavLink to="/mi-cuenta">Mi cuenta</NavLink>
+
             {/* Botón de Salir (Visible para cualquier usuario logueado) */}
             <button 
               onClick={handleLogout} 

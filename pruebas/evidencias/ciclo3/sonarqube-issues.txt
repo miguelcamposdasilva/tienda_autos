@@ -1,0 +1,14 @@
+total 13
+BUG MAJOR javascript:S9383 frontend/src/components/Navbar.jsx L15 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/AdminPanel.jsx L36 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/AdminPanel.jsx L37 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/AdminPanel.jsx L80 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/AdminPanel.jsx L98 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+VULNERABILITY MINOR javascript:S5332 frontend/src/pages/AdminPanel.jsx L154 | Using http protocol is insecure. Use https instead.
+BUG MAJOR javascript:S9383 frontend/src/pages/Login.jsx L35 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/Login.jsx L37 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/MiCuenta.jsx L21 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/MiCuenta.jsx L62 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/Registro.jsx L46 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/Catalogo.jsx L18 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e
+BUG MAJOR javascript:S9383 frontend/src/pages/Home.jsx L11 | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be e

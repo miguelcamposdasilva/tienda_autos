@@ -1,0 +1,10 @@
+zap-baseline-web-eval2 {"High":1,"Medium":2,"Low":6,"Informational":2}
+    H:nginx Version with Known Vulnerabilities | M:Content Security Policy (CSP) Header Not Set | M:Missing Anti-clickjacking Header | L:Cross-Origin-Embedder-Policy Header Missing or Invalid | L:Cross-Origin-Opener-Policy Header Missing or Invalid | L:Cross-Origin-Resource-Policy Header Missing or Invalid | L:Permissions Policy Header Not Set | L:Server Leaks Version Information via "Server" HTTP Response Header Field | L:X-Content-Type-Options Header Missing | I:Modern Web Application | I:Storable and Cacheable Content
+zap-baseline-web {"High":0,"Medium":1,"Low":2,"Informational":2}
+    M:CSP: style-src unsafe-inline | L:Cross-Origin-Embedder-Policy Header Missing or Invalid | L:Cross-Origin-Resource-Policy Header Missing or Invalid | I:Modern Web Application | I:Storable and Cacheable Content
+zap-api-activo-eval2 {"High":0,"Medium":3,"Low":5,"Informational":4}
+    M:CSP: Failure to Define Directive with No Fallback | M:Cross-Domain Misconfiguration | M:Format String Error | L:A Server Error response code was returned by the server | L:Permissions Policy Header Not Set | L:Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) | L:Unexpected Content-Type was returned | L:X-Content-Type-Options Header Missing | I:A Client Error response code was returned by the server | I:Authentication Request Identified | I:Non-Storable Content | I:Storable and Cacheable Content
+zap-api-activo-antes {"High":0,"Medium":1,"Low":3,"Informational":3}
+    M:Format String Error | L:A Server Error response code was returned by the server | L:Cross-Origin-Resource-Policy Header Missing or Invalid | L:Unexpected Content-Type was returned | I:A Client Error response code was returned by the server | I:Authentication Request Identified | I:Non-Storable Content
+zap-api-activo {"High":0,"Medium":0,"Low":0,"Informational":3}
+    I:A Client Error response code was returned by the server | I:Authentication Request Identified | I:Non-Storable Content

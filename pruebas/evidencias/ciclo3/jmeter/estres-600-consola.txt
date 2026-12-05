@@ -1,0 +1,18 @@
+START Running Jmeter on Fri Dec  4 15:52:48 CET 2026
+JVM_ARGS=-Xmn902m -Xms3608m -Xmx3608m
+jmeter args=-n -t /work/jmeter/automarket-carga.jmx -Jhost=host.docker.internal -Jport=3000 -Jusuarios=600 -Jusuarios_login=120 -Jrampa=30 -l /work/evidencias/ciclo3/jmeter/estres-600.jtl -e -o /work/evidencias/ciclo3/jmeter/estres-600
+jmeter ALL ARGS=-Dlog4j2.formatMsgNoLookups=true -n -t /work/jmeter/automarket-carga.jmx -Jhost=host.docker.internal -Jport=3000 -Jusuarios=600 -Jusuarios_login=120 -Jrampa=30 -l /work/evidencias/ciclo3/jmeter/estres-600.jtl -e -o /work/evidencias/ciclo3/jmeter/estres-600
+Dec 04, 2026 3:52:50 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Creating summariser <summary>
+Created the tree successfully using /work/jmeter/automarket-carga.jmx
+Starting standalone test @ December 4, 2026 3:52:52 PM CET (1796395972230)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    919 in 00:00:07 =  127.9/s Avg:    42 Min:     4 Max:   492 Err:     0 (0.00%) Active: 166 Started: 169 Finished: 3
+summary +  10554 in 00:00:30 =  351.8/s Avg:   256 Min:     4 Max:  1604 Err:     4 (0.04%) Active: 207 Started: 720 Finished: 513
+summary =  11473 in 00:00:37 =  308.5/s Avg:   238 Min:     4 Max:  1604 Err:     4 (0.03%)
+summary +   1127 in 00:00:05 =  220.3/s Avg:    16 Min:     3 Max:   237 Err:     0 (0.00%) Active: 0 Started: 720 Finished: 720
+summary =  12600 in 00:00:42 =  297.9/s Avg:   219 Min:     3 Max:  1604 Err:     4 (0.03%)
+Tidying up ...    @ December 4, 2026 3:53:35 PM CET (1796396015117)
+... end of run
+END Running Jmeter on Fri Dec  4 15:53:47 CET 2026

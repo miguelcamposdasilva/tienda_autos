@@ -1,0 +1,91 @@
+
+> backend@1.0.0 test:coverage
+> node --test --experimental-test-coverage --test-coverage-exclude=test/** --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info
+
+▶ Autenticación - POST /api/login
+  ✔ devuelve 200, los datos del usuario y un token JWT con credenciales válidas (115.5161ms)
+  ✔ no expone la contraseña ni el hash en la respuesta del login (15.2366ms)
+  ✔ devuelve 401 si el email no existe (8.177ms)
+  ✔ devuelve 401 si la contraseña es incorrecta (9.1102ms)
+  ✔ usa consultas parametrizadas (protección contra SQL Injection) (8.45ms)
+  ✔ devuelve 500 si la base de datos falla (6.678ms)
+✔ Autenticación - POST /api/login (165.6747ms)
+▶ Autenticación - POST /api/register
+  ✔ registra un usuario nuevo (95.6379ms)
+  ✔ almacena la contraseña como hash bcrypt y nunca en texto plano (182.6278ms)
+  ✔ rechaza contraseñas de menos de 6 caracteres (validación en servidor) (7.6159ms)
+  ✔ fuerza el rol USER aunque el cliente envíe role ADMIN (escalamiento de privilegios) (92.3373ms)
+  ✔ devuelve 409 con mensaje genérico cuando el email ya existe (sin SQL ni hash) (90.3884ms)
+  ✔ rechaza el registro sin consentimiento expreso y no toca la BD (8.7712ms)
+✔ Autenticación - POST /api/register (478.2716ms)
+▶ Catálogo - GET /api/autos (público)
+  ✔ devuelve la lista de autos sin requerir autenticación (9.6785ms)
+  ✔ devuelve un auto por id (7.5135ms)
+  ✔ devuelve 404 si el auto no existe (6.232ms)
+  ✔ devuelve 500 si la base de datos falla (6.8208ms)
+✔ Catálogo - GET /api/autos (público) (30.8882ms)
+▶ Inventario (Admin) - POST/PUT/DELETE /api/autos con token ADMIN
+  ✔ crea un auto y devuelve su id (15.6817ms)
+  ✔ actualiza un auto existente (10.1419ms)
+  ✔ elimina un auto (8.8073ms)
+  ✔ devuelve 500 si falla la creación (9.1543ms)
+✔ Inventario (Admin) - POST/PUT/DELETE /api/autos con token ADMIN (44.3286ms)
+▶ Control de acceso (OWASP A01) - rutas de administración
+  ✔ POST /api/autos sin token devuelve 401 y no toca la BD (10.0277ms)
+  ✔ POST /api/autos con token de USER devuelve 403 (7.7135ms)
+  ✔ PUT /api/autos/1 sin token devuelve 401 y no toca la BD (8.7792ms)
+  ✔ PUT /api/autos/1 con token de USER devuelve 403 (11.1066ms)
+  ✔ DELETE /api/autos/1 sin token devuelve 401 y no toca la BD (6.521ms)
+  ✔ DELETE /api/autos/1 con token de USER devuelve 403 (8.4345ms)
+  ✔ rechaza un token ADMIN firmado con otro secreto (token falsificado) (8.2692ms)
+  ✔ rechaza un token expirado (8.6726ms)
+  ✔ rechaza un header Authorization mal formado (6.5944ms)
+✔ Control de acceso (OWASP A01) - rutas de administración (77.1376ms)
+▶ Reglas de negocio del inventario (REQ-FUNC-09)
+  ✔ rechaza precio negativo, stock negativo y año 1800 con 400 y sin escribir en la BD (8.6364ms)
+  ✔ rechaza precio 0 al actualizar (10.6892ms)
+  ✔ acepta valores numéricos enviados como texto por el formulario (8.0004ms)
+✔ Reglas de negocio del inventario (REQ-FUNC-09) (27.8356ms)
+▶ Cotizaciones - /api/cotizaciones (REQ-FUNC-10)
+  ✔ registra una cotización válida y devuelve 201 con su id (8.2337ms)
+  ✔ rechaza la cotización sin consentimiento (Ley 19.628 / 21.719) (7.1456ms)
+  ✔ rechaza correo y celular con formato inválido (7.8854ms)
+  ✔ rechaza textos más largos que las columnas de la BD (hallazgo ZAP: 500 por ER_DATA_TOO_LONG) (8.6797ms)
+  ✔ solo el rol ADMIN puede listar las cotizaciones (19.8479ms)
+✔ Cotizaciones - /api/cotizaciones (REQ-FUNC-10) (52.447ms)
+▶ Protección contra fuerza bruta (REQ-SEG-05)
+  ✔ bloquea la cuenta con HTTP 429 a partir del 6.º intento fallido (44.9239ms)
+  ✔ mantiene el bloqueo aunque luego se envíe la contraseña correcta (41.8504ms)
+  ✔ un login exitoso reinicia el contador de intentos (39.71ms)
+✔ Protección contra fuerza bruta (REQ-SEG-05) (127.0143ms)
+▶ Configuración segura y manejo de errores (REQ-SEG-06 / REQ-SEG-07)
+  ✔ envía cabeceras de seguridad y no revela la tecnología del servidor (10.869ms)
+  ✔ no autoriza por CORS a un origen externo (8.6225ms)
+  ✔ autoriza por CORS al origen propio (6.701ms)
+  ✔ un error de BD no expone el objeto de error de MySQL (6.3387ms)
+  ✔ una ruta inexistente responde 404 en JSON (8.3966ms)
+  ✔ un JSON mal formado responde 400 sin traza (6.8721ms)
+✔ Configuración segura y manejo de errores (REQ-SEG-06 / REQ-SEG-07) (48.5113ms)
+▶ Derechos del titular - /api/me (REQ-LEG-03)
+  ✔ permite consultar los datos propios (acceso) sin exponer la contraseña (10.2943ms)
+  ✔ permite rectificar el nombre (8.3896ms)
+  ✔ permite eliminar la propia cuenta (supresión) (9.2568ms)
+  ✔ exige autenticación (5.2475ms)
+✔ Derechos del titular - /api/me (REQ-LEG-03) (33.6311ms)
+ℹ tests 50
+ℹ suites 10
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2255.5003
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------
+ℹ app.js    |  96.45 |    80.87 |  100.00 | 92-94 147-148 150-151 182-183 192-193
+ℹ --------------------------------------------------------------------------------
+ℹ all files |  96.45 |    80.87 |  100.00 | 
+ℹ --------------------------------------------------------------------------------
+ℹ end of coverage report

@@ -39,8 +39,7 @@ export default function Login() {
       } else {
         setError(data.message || "Error al iniciar sesión");
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       setError("No se pudo conectar con el servidor.");
     }
   };
@@ -50,15 +49,16 @@ export default function Login() {
       <div className="auth-card">
         <h2>Bienvenido</h2>
         
-        {error && <div className="error-msg">{error}</div>}
+        {error && <div className="error-msg" role="alert">{error}</div>}
 
         <form onSubmit={handleSubmit}>
           {/* Email */}
           <div className="input-group">
-            <label>Correo Electrónico</label>
+            <label htmlFor="email">Correo Electrónico</label>
             <div className="input-wrapper">
               <FaUser className="input-icon" />
               <input
+                id="email"
                 type="email"
                 className="form-input"
                 placeholder="ejemplo@automarket.com"
@@ -71,10 +71,11 @@ export default function Login() {
 
           {/* Password */}
           <div className="input-group">
-            <label>Contraseña</label>
+            <label htmlFor="password">Contraseña</label>
             <div className="input-wrapper">
               <FaLock className="input-icon" />
               <input
+                id="password"
                 type={mostrarPass ? "text" : "password"}
                 className="form-input"
                 placeholder="********"
@@ -85,6 +86,7 @@ export default function Login() {
               <button
                 type="button"
                 className="btn-eye"
+                aria-label={mostrarPass ? "Ocultar contraseña" : "Mostrar contraseña"}
                 onClick={() => setMostrarPass(!mostrarPass)}
               >
                 {mostrarPass ? <BsEyeSlash /> : <BsEye />}

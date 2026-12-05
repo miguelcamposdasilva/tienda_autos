@@ -1,0 +1,140 @@
+15:17:34.392 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+15:17:34.407 INFO  Project root configuration file: /usr/src/sonar-project.properties
+15:17:34.460 INFO  SonarScanner CLI 8.1.0.6389
+15:17:34.480 INFO  Linux 6.6.87.2-microsoft-standard-WSL2 amd64
+15:17:38.142 INFO  Communicating with SonarQube Community Build 26.10.0.133078
+15:17:38.145 INFO  JRE provisioning: os[linux], arch[x86_64]
+15:17:58.218 INFO  Starting SonarScanner Engine...
+15:17:58.219 INFO  Java 21.0.12.1 Eclipse Adoptium (64-bit)
+15:18:01.634 INFO  Load global settings
+15:18:01.957 INFO  Load global settings (done) | time=321ms
+15:18:01.970 INFO  Server id: 147B411E-AaJBoFfj6ThN9G2aF8uj
+15:18:02.005 INFO  Loading required plugins
+15:18:02.006 INFO  Load plugins index
+15:18:02.102 INFO  Load plugins index (done) | time=95ms
+15:18:02.103 INFO  Load/download plugins
+15:18:05.726 INFO  Load/download plugins (done) | time=3623ms
+15:18:06.350 INFO  Load project settings for component key: 'automarket'
+15:18:06.400 INFO  Process project properties
+15:18:06.437 INFO  Process project properties (done) | time=36ms
+15:18:06.455 INFO  Project key: automarket
+15:18:06.456 INFO  Base dir: /usr/src
+15:18:06.456 INFO  Working dir: /tmp/.scannerwork
+15:18:06.797 INFO  Load quality profiles
+15:18:07.092 INFO  Load quality profiles (done) | time=295ms
+15:18:07.202 INFO  Load active rules
+15:18:07.870 INFO  Load active rules (done) | time=667ms
+15:18:07.886 INFO  Load analysis cache
+15:18:07.906 INFO  Load analysis cache (404) | time=20ms
+15:18:08.145 INFO  Preprocessing files...
+15:18:14.457 INFO  4 languages detected in 38 preprocessed files (done) | time=6307ms
+15:18:14.458 INFO  2 files ignored because of inclusion/exclusion patterns
+15:18:14.459 INFO  2 directories skipped because of exclusion patterns (content not counted)
+15:18:14.460 INFO  0 files ignored because of scm ignore settings
+15:18:14.464 INFO  Loading plugins for detected languages
+15:18:14.465 INFO  Load/download plugins
+15:18:28.685 INFO  Load/download plugins (done) | time=14220ms
+15:18:28.896 INFO  Load project repositories
+15:18:28.913 INFO  Load project repositories (done) | time=16ms
+15:18:28.958 INFO  Indexing files...
+15:18:28.958 INFO  Project configuration:
+15:18:28.959 INFO    Excluded sources: **/node_modules/**, **/coverage/**, **/dist/**, frontend/public/**, **/*.test.js, **/*.spec.js
+15:18:28.960 INFO    Included tests: **/*.test.js, **/*.spec.js
+15:18:29.124 INFO  38 files indexed (done) | time=164ms
+15:18:29.126 INFO  Quality profile for css: Sonar way core
+15:18:29.127 INFO  Quality profile for docker: Sonar way core
+15:18:29.128 INFO  Quality profile for js: Sonar way core
+15:18:29.129 INFO  Quality profile for json: Sonar way comprehensive
+15:18:29.130 INFO  ------------- Run sensors on module Automarket - Tienda de Autos
+15:18:29.181 INFO  Load metrics repository
+15:18:29.221 INFO  Load metrics repository (done) | time=40ms
+15:18:29.993 INFO  Reflections took 237 ms to scan 1 urls, producing 30 keys and 303 values
+15:18:30.201 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+15:18:30.295 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=94ms
+15:18:30.296 INFO  Sensor IaC CloudFormation Sensor [iac]
+15:18:30.297 INFO  There are no files to be analyzed for the CloudFormation language
+15:18:30.298 INFO  Sensor IaC CloudFormation Sensor [iac] (done) | time=1ms
+15:18:30.299 INFO  Sensor IaC cfn-lint report Sensor [iac]
+15:18:30.299 INFO  Sensor IaC cfn-lint report Sensor [iac] (done) | time=1ms
+15:18:30.300 INFO  Sensor IaC hadolint report Sensor [iac]
+15:18:30.300 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+15:18:30.301 INFO  Sensor IaC Azure Resource Manager Sensor [iac]
+15:18:30.301 INFO  There are no files to be analyzed for the Azure Resource Manager language
+15:18:30.302 INFO  Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=1ms
+15:18:30.303 INFO  Sensor Java Config Sensor [iac]
+15:18:30.303 INFO  There are no files to be analyzed for the Java language
+15:18:30.304 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+15:18:30.305 INFO  Sensor IaC Docker Sensor [iac]
+15:18:30.418 INFO  1 source file to be analyzed
+15:18:30.521 INFO  1/1 source file has been analyzed
+15:18:30.521 INFO  Sensor IaC Docker Sensor [iac] (done) | time=219ms
+15:18:30.522 INFO  Sensor HTML [web]
+15:18:30.540 INFO  Sensor HTML [web] (done) | time=19ms
+15:18:30.541 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+15:18:30.547 INFO  Analysing [/usr/src/backend/coverage/lcov.info, /usr/src/frontend/coverage/lcov.info]
+15:18:30.802 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=261ms
+15:18:30.802 INFO  Sensor TextAndSecretsSensor [text]
+15:18:30.847 INFO  Available processors: 8
+15:18:30.848 INFO  Using 8 threads for analysis.
+15:18:31.437 INFO  Start fetching files for the text and secrets analysis
+15:18:31.454 INFO  Using Git CLI to retrieve dirty files
+15:18:31.474 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+15:18:31.474 INFO  Starting the text and secrets analysis
+15:18:31.478 INFO  34 source files to be analyzed for the text and secrets analysis
+15:18:31.981 INFO  34/34 source files have been analyzed for the text and secrets analysis
+15:18:31.986 INFO  Sensor TextAndSecretsSensor [text] (done) | time=1183ms
+15:18:31.994 INFO  ------------- Run sensors on project
+15:18:32.522 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript]
+15:18:33.256 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+15:18:33.257 INFO  Deploy location /opt/sonar-scanner/.sonar/js/node-runtime, tagetRuntime: /opt/sonar-scanner/.sonar/js/node-runtime/node,  version: /opt/sonar-scanner/.sonar/js/node-runtime/version.txt
+15:18:38.126 INFO  Using embedded Node.js runtime.
+15:18:38.127 INFO  Using Node.js executable: '/opt/sonar-scanner/.sonar/js/node-runtime/node'.
+15:18:44.269 INFO  Memory configuration: OS (5878 MB), Node.js (2240 MB).
+15:18:44.309 INFO  gRPC analyze-project server listening on 127.0.0.1:36589
+15:18:45.048 INFO  Plugin version: [14.0.0.46108]
+15:18:54.880 INFO  Found 0 tsconfig.json file(s): []
+15:19:06.329 INFO  31 source files to be analyzed
+15:19:06.330 INFO  Analyzing 30 file(s) using default options [lib: lib.esnext.d.ts, lib.dom.d.ts]
+15:19:06.330 INFO  31/31 source files have been analyzed
+15:19:06.353 INFO  Hit the cache for 0 out of 30
+15:19:06.355 INFO  Miss the cache for 30 out of 30: ANALYSIS_MODE_INELIGIBLE [30/30]
+15:19:06.356 INFO  Sensor JavaScript/TypeScript/CSS analysis [javascript] (done) | time=33833ms
+15:19:06.357 INFO  Sensor IaC Project Sensor [iac]
+15:19:06.361 INFO  Sensor IaC Project Sensor [iac] (done) | time=5ms
+15:19:06.361 INFO  Sensor Zero Coverage Sensor
+15:19:06.372 INFO  Sensor Zero Coverage Sensor (done) | time=11ms
+15:19:06.373 INFO  ------------- Gather SCA dependencies on project
+15:19:06.388 INFO  Dependency analysis skipped
+15:19:06.394 INFO  SCM Publisher SCM provider for this project is: git
+15:19:06.396 INFO  SCM Publisher 28 source files to be analyzed
+15:19:06.533 WARN  Thread[#71,ForkJoinPool.commonPool-worker-1,5,main]: got smaller file timestamp on /usr/src (C:\), /usr/src/.git: 2026-12-04T15:19:06Z < 2026-12-04T15:19:06.5038353Z. Aborting measurement at resolution PT0.4961647S.
+15:19:09.295 INFO  SCM Publisher 15/28 source files have been analyzed (done) | time=2899ms
+15:19:09.296 WARN  Missing blame information for the following files:
+15:19:09.296 WARN    * frontend/src/pages/MiCuenta.jsx
+15:19:09.297 WARN    * frontend/src/pages/AdminPanel.jsx
+15:19:09.297 WARN    * backend/app.js
+15:19:09.298 WARN    * frontend/src/pages/Login.jsx
+15:19:09.298 WARN    * frontend/src/pages/Privacidad.jsx
+15:19:09.299 WARN    * frontend/src/App.jsx
+15:19:09.299 WARN    * frontend/src/pages/Cotizar.jsx
+15:19:09.300 WARN    * backend/Dockerfile
+15:19:09.301 WARN    * frontend/src/components/Navbar.jsx
+15:19:09.301 WARN    * frontend/src/pages/Registro.jsx
+15:19:09.302 WARN    * backend/server.js
+15:19:09.302 WARN    * frontend/src/styles/styles.css
+15:19:09.303 WARN    * backend/test/api.test.js
+15:19:09.303 WARN  This may lead to missing/broken features in SonarQube
+15:19:09.313 INFO  CPD Executor 5 files had no CPD blocks
+15:19:09.315 INFO  CPD Executor Calculating CPD for 19 files
+15:19:09.349 INFO  CPD Executor CPD calculation finished (done) | time=35ms
+15:19:09.414 INFO  SCM revision ID '52ab7c1f1227964d171d19b44f94326f15e7bc6f'
+15:19:10.277 INFO  Analysis report generated in 911ms, dir size=453.1 kB
+15:19:10.422 INFO  Analysis report compressed in 112ms, zip size=201.7 kB
+15:19:11.034 INFO  Analysis report uploaded in 644ms
+15:19:11.044 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://host.docker.internal:9000/dashboard?id=automarket
+15:19:11.045 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+15:19:11.045 INFO  More about the report processing at http://host.docker.internal:9000/api/ce/task?id=8fb9f267-f555-48ea-89b2-9510d4b0a21f
+15:19:11.483 INFO  Analysis total time: 1:13.183 min
+15:19:11.488 INFO  SonarScanner Engine completed successfully
+15:19:11.575 INFO  EXECUTION SUCCESS
+15:19:11.604 INFO  Total time: 1:37.194s

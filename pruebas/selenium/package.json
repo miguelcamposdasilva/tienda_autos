@@ -1,0 +1,13 @@
+{
+  "name": "automarket-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas funcionales automatizadas E2E con Selenium WebDriver sobre el laboratorio Docker",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-reporter=spec automarket.e2e.test.js"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}

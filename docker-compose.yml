@@ -29,6 +29,7 @@ services:
       DB_PASSWORD: automarket_root
       DB_NAME: db_tienda_autos
       JWT_SECRET: ${JWT_SECRET:-cambiar_este_secreto_en_produccion}
+      CORS_ORIGINS: http://localhost:8080
     ports:
       - "3000:3000"
     depends_on:

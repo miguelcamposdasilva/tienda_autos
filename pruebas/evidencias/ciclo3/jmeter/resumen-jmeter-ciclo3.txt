@@ -1,0 +1,15 @@
+== carga-nominal
+GET /api/autos (listar catálogo) | n=500 | err%=0.00 | avg=10 | p90=23 | p95=33 | p99=60 | max=105 | tput=26.9/s
+POST /api/login | n=100 | err%=0.00 | avg=123 | p90=199 | p95=233 | p99=266 | max=266 | tput=7.1/s
+Total | n=1100 | err%=0.00 | avg=20 | p90=53 | p95=96 | p99=192 | max=266 | tput=57.5/s
+GET /api/autos/{id} (detalle de vehículo) | n=500 | err%=0.00 | avg=10 | p90=20 | p95=32 | p99=52 | max=66 | tput=27.0/s
+== estres-300
+GET /api/autos (listar catálogo) | n=3000 | err%=0.00 | avg=46 | p90=119 | p95=223 | p99=354 | max=774 | tput=77.7/s
+POST /api/login | n=300 | err%=0.00 | avg=223 | p90=389 | p95=584 | p99=842 | max=919 | tput=8.8/s
+Total | n=6300 | err%=0.00 | avg=52 | p90=143 | p95=258 | p99=367 | max=919 | tput=161.1/s
+GET /api/autos/{id} (detalle de vehículo) | n=3000 | err%=0.00 | avg=42 | p90=107 | p95=213 | p99=352 | max=378 | tput=78.3/s
+== estres-600
+GET /api/autos (listar catálogo) | n=6000 | err%=0.00 | avg=210 | p90=577 | p95=718 | p99=1083 | max=1367 | tput=148.1/s
+POST /api/login | n=600 | err%=0.67 | avg=497 | p90=944 | p95=1098 | p99=1450 | max=1604 | tput=16.7/s
+Total | n=12600 | err%=0.03 | avg=219 | p90=597 | p95=732 | p99=1085 | max=1604 | tput=307.2/s
+GET /api/autos/{id} (detalle de vehículo) | n=6000 | err%=0.00 | avg=200 | p90=560 | p95=702 | p99=1047 | max=1153 | tput=149.8/s

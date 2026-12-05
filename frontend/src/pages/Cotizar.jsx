@@ -1,5 +1,6 @@
 // src/pages/Cotizar.jsx
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaUser, FaEnvelope, FaPhone, FaCar, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 
 const Cotizar = () => {
@@ -9,21 +10,41 @@ const Cotizar = () => {
     email: '',
     celular: '',
     autoDeseado: '',
-    sucursal: ''
+    sucursal: '',
+    consentimiento: false
   });
+  const [error, setError] = useState('');
+  const [exito, setExito] = useState('');
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, type, checked, value } = e.target;
+    setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value });
   };
 
-  const handleSubmit = (e) => {
+  // La solicitud se registra en la API para el equipo comercial (REQ-FUNC-10).
+  // Los datos personales no se imprimen en la consola del navegador (REQ-LEG-01).
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Aquí iría la lógica para enviar al backend
-    console.log('Enviando cotización:', formData);
-    alert(`¡Gracias ${formData.nombre}! Un ejecutivo te contactará pronto para cotizar el ${formData.autoDeseado}.`);
-    
-    // Limpiar formulario
-    setFormData({ nombre: '', email: '', celular: '', autoDeseado: '', sucursal: '' });
+    setError('');
+    setExito('');
+
+    try {
+      const response = await fetch('/api/cotizaciones', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        setExito(`¡Gracias ${formData.nombre}! Tu solicitud N° ${data.id} fue registrada y un ejecutivo te contactará pronto.`);
+        setFormData({ nombre: '', email: '', celular: '', autoDeseado: '', sucursal: '', consentimiento: false });
+      } else {
+        setError([data.message, ...(data.errores || [])].join(': '));
+      }
+    } catch {
+      setError('No se pudo conectar con el servidor.');
+    }
   };
 
   return (
@@ -41,6 +62,9 @@ const Cotizar = () => {
 
         <h2>Solicitar Cotización</h2>
         <p style={{ color: '#bbb', marginBottom: '20px' }}>Completa tus datos y nos pondremos en contacto contigo.</p>
+
+        {error && <div className="error-msg" role="alert">{error}</div>}
+        {exito && <div className="success-msg" role="status">{exito}</div>}
 
         <form onSubmit={handleSubmit}>
           
@@ -145,6 +169,22 @@ const Cotizar = () => {
             </div>
           </div>
 
+          {/* Consentimiento informado (Ley 19.628 art. 4 / Ley 21.719) */}
+          <p className="finalidad-text">
+            Usaremos tus datos solo para responder esta cotización y contactarte sobre el vehículo solicitado.
+          </p>
+          <label className="consent-check" htmlFor="consentimiento">
+            <input
+              id="consentimiento"
+              name="consentimiento"
+              type="checkbox"
+              checked={formData.consentimiento}
+              onChange={handleChange}
+              required
+            />
+            <span>Acepto la <Link to="/privacidad">política de privacidad</Link> y el tratamiento de mis datos para esta finalidad.</span>
+          </label>
+
           <button className="btn-submit" type="submit">
             <FaPaperPlane style={{ marginRight: '8px' }} /> Enviar Solicitud
           </button>
@@ -152,7 +192,7 @@ const Cotizar = () => {
 
         <footer style={{ marginTop: '30px', borderTop: '1px solid #444', paddingTop: '15px' }}>
           <p style={{ fontSize: '0.8rem', color: '#666' }}>
-            &copy; 2025 Automarket Spa - Todos los Derechos Reservados
+            &copy; 2026 Automarket Spa - Todos los Derechos Reservados
           </p>
         </footer>
       </div>

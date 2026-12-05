@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Automarket API
+  version: 1.1.0
+  description: Definición de la API usada por OWASP ZAP (zap-api-scan) para el escaneo activo en el laboratorio Docker.
+servers:
+  - url: http://host.docker.internal:3000
+paths:
+  /api/login:
+    post:
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string, example: zap@mail.com }
+                password: { type: string, example: clave123 }
+      responses:
+        '200': { description: Login OK }
+        '401': { description: Credenciales incorrectas }
+        '429': { description: Cuenta bloqueada temporalmente }
+  /api/register:
+    post:
+      summary: Registrar usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre: { type: string, example: Usuario ZAP }
+                email: { type: string, example: zap@mail.com }
+                password: { type: string, example: clave123 }
+                consentimiento: { type: boolean, example: true }
+      responses:
+        '200': { description: Registro exitoso }
+        '400': { description: Datos inválidos }
+        '409': { description: Correo ya registrado }
+  /api/autos:
+    get:
+      summary: Listar catálogo
+      responses:
+        '200': { description: Lista de autos }
+  /api/autos/{id}:
+    get:
+      summary: Detalle de vehículo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, example: 1 }
+      responses:
+        '200': { description: Auto }
+        '404': { description: No encontrado }
+    delete:
+      summary: Eliminar vehículo (ADMIN)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, example: 999 }
+      responses:
+        '401': { description: Autenticación requerida }
+  /api/cotizaciones:
+    post:
+      summary: Registrar cotización
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre: { type: string, example: Usuario ZAP }
+                email: { type: string, example: zap@mail.com }
+                celular: { type: string, example: '912345678' }
+                autoDeseado: { type: string, example: SUV }
+                sucursal: { type: string, example: Providencia }
+                consentimiento: { type: boolean, example: true }
+      responses:
+        '201': { description: Cotización registrada }
+        '400': { description: Datos inválidos }
+    get:
+      summary: Listar cotizaciones (ADMIN)
+      responses:
+        '401': { description: Autenticación requerida }
+  /api/me:
+    get:
+      summary: Datos del titular
+      responses:
+        '401': { description: Autenticación requerida }

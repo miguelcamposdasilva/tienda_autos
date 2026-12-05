@@ -1,0 +1,4 @@
+home performance=53 accessibility=95 best-practices=96 seo=92 LCP=9.0s FCP=7.8s TBT=0ms CLS=0.125
+catalogo performance=80 accessibility=100 best-practices=100 seo=92 LCP=4.1s FCP=2.3s TBT=207ms CLS=0.021
+login performance=95 accessibility=100 best-practices=100 seo=91 LCP=2.5s FCP=2.3s TBT=31ms CLS=0.000
+cotizar performance=87 accessibility=100 best-practices=100 seo=92 LCP=3.6s FCP=2.3s TBT=95ms CLS=0.036

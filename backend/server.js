@@ -34,7 +34,12 @@ if (!jwtSecret) {
     console.warn('JWT_SECRET no definido: se generó un secreto temporal');
 }
 
-const app = createApp(db, { jwtSecret });
+// Orígenes autorizados para CORS (lista separada por comas)
+const corsOrigins = process.env.CORS_ORIGINS
+    ? process.env.CORS_ORIGINS.split(',').map(o => o.trim())
+    : undefined;
+
+const app = createApp(db, { jwtSecret, corsOrigins });
 
 // Iniciar servidor
 app.listen(PORT, () => {
