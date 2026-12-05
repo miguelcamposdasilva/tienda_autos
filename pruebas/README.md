@@ -28,7 +28,7 @@ cd backend
 npm install
 npm run test:coverage
 ```
-📸 **Captura:** la lista de 16 pruebas en verde y la tabla de cobertura del final.
+📸 **Captura:** la lista de 50 pruebas en verde y la tabla de cobertura del final.
 
 ### Frontend — Karma + Jasmine (Chrome Headless)
 ```powershell
@@ -37,7 +37,7 @@ npm install --legacy-peer-deps
 npm test
 Start-Process .\coverage\html\index.html
 ```
-📸 **Captura:** las 27 pruebas `SUCCESS` con el resumen de cobertura, y el reporte HTML de cobertura.
+📸 **Captura:** las 28 pruebas `SUCCESS` con el resumen de cobertura, y el reporte HTML de cobertura.
 
 > La prueba `[HALLAZGO] un rol ADMIN falsificado en localStorage concede acceso al panel` **pasa a propósito**: demuestra la vulnerabilidad de control de acceso (OWASP A01).
 
@@ -59,7 +59,9 @@ docker run --rm -e SONAR_HOST_URL=http://host.docker.internal:9000 -e SONAR_TOKE
 
 📸 **Capturas:** el Overview (Quality Gate, Bugs, Vulnerabilities, Hotspots, Code Smells, Coverage), la pestaña *Issues* filtrada por *Vulnerability* y por *Bug*, y la pestaña *Measures → Coverage*.
 
-La configuración está en `sonar-project.properties`. Los resultados del primer análisis están en `pruebas/evidencias/sonarqube-resultados.txt`.
+La configuración está en `sonar-project.properties`. Los resultados del primer análisis están en `pruebas/evidencias/sonarqube-resultados.txt` y los del ciclo 3 en `pruebas/evidencias/ciclo3/sonarqube-issues.txt`.
+
+> Si se olvida la clave de `admin`, se puede levantar una instancia nueva con otro volumen sin perder la anterior: `docker run -d --name sonarqube-ciclo3 -p 9000:9000 -v sonar_data_ciclo3:/opt/sonarqube/data sonarqube:community` (detener antes la del perfil `sonar`).
 
 ---
 
@@ -114,7 +116,9 @@ bash pruebas/scripts/pruebas-api.sh | tee pruebas/evidencias/pruebas-api.txt
 
 El script ejecuta los casos SEG-01 a SEG-08, CP-11, CP-12, CP-13 y LEG-03, imprime cada petición con su respuesta y código HTTP, y al final elimina los datos de prueba.
 
-| Caso | Resultado esperado tras las correcciones |
+> Este script y la tabla siguiente corresponden a la **evaluación 2** (ciclo 2). Los incidentes marcados con ❌ se corrigieron en el ciclo 3: para el re-test usar `pruebas/scripts/pruebas-api-ciclo3.sh` (sección final).
+
+| Caso | Resultado obtenido en la evaluación 2 |
 |---|---|
 | SEG-01 | Contraseñas como hash `$2b$10$...` |
 | SEG-02a / SEG-02b | HTTP 401 sin token / HTTP 403 con token USER |
@@ -152,4 +156,5 @@ Get-Content backend/migracion-ciclo3.sql | docker compose exec -T db mysql -uroo
 | JMeter estrés | `docker run --rm -v "${PWD}/pruebas:/work" justb4/jmeter:5.5 -n -t /work/jmeter/automarket-carga.jmx -Jhost=host.docker.internal -Jusuarios=300 -Jusuarios_login=60 -Jrampa=30 -l /work/r.jtl -e -o /work/dashboard` |
 | Dependencias | `cd backend; npm audit --omit=dev` (ídem en frontend) |
 | Capturas de reportes | `cd pruebas/selenium; $env:SONAR_PASS='<clave>'; node capturas-evidencias.js` |
-| GTmetrix | túnel temporal: `docker run --rm --network tienda_autos_default cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://frontend:80` y analizar la URL https://*.trycloudflare.com en gtmetrix.com |
+| Capturas de GTmetrix | `cd pruebas/selenium; node capturas-gtmetrix.js <url-del-reporte>` y `node gtmetrix-detalle.js <url-del-reporte>` para confirmar en el waterfall que se midió Automarket |
+| GTmetrix | túnel temporal sin página intermedia: `ssh -R 80:localhost:8080 nokey@localhost.run` o `docker run --rm --network tienda_autos_default cloudflare/cloudflared:latest tunnel --no-autoupdate --url http://frontend:80`; analizar la URL https en gtmetrix.com y cerrar el túnel al terminar |
